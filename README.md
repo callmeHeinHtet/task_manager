@@ -98,9 +98,6 @@ A sleek and modern task management application built with Flask, featuring a bea
 5. Push to the branch (`git push origin feature/improvement`)
 6. Create a Pull Request
 
-## License
-
-This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
 
 ## Acknowledgments
 
