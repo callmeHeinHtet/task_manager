@@ -1,106 +1,36 @@
-# Modern Task Manager
+# Task Manager
 
-A sleek and modern task management application built with Flask, featuring a beautiful UI and intuitive task organization system.
+A small Flask app for tracking personal tasks. Each task has a category, due date and status. Sign in to move your own tasks from **To Do** to **In Progress** and **Done**.
 
-## Features
+## How it works
 
-- **User Authentication**
-  - Secure registration and login system
-  - Password hashing for security
-  - Session management
+- [app.py](app.py) defines the Flask routes, SQLAlchemy models and Flask-Login session handling. The dashboard filters tasks by the signed-in user's ID.
+- [The dashboard template](templates/dashboard.html) renders the task list and its actions. [The edit form](templates/edit_task.html) handles changes to a task.
+- [config.py](config.py) configures a local SQLite database. Running the app creates missing tables.
 
-- **Task Management**
-  - Create, read, update, and delete tasks
-  - Organize tasks by status (To Do, In Progress, Done)
-  - Categorize tasks (Personal, Work, Urgent)
-  - Set due dates for tasks
-  - Track task creation dates
+## Run a fresh demo
 
-- **Modern UI/UX**
-  - Clean and responsive design
-  - Intuitive icon-based actions
-  - Status-based task organization
-  - Beautiful hover effects and transitions
-  - Mobile-friendly layout
+Use Python 3.11 or newer. For a fresh local database, check out the source, templates and styles in a new directory. The following commands leave the repository's existing instance files out of the working tree.
 
-## Technology Stack
+```sh
+git clone --sparse https://github.com/callmeHeinHtet/task_manager.git
+cd task_manager
+git sparse-checkout set static templates
+python -m venv .venv
+```
 
-- **Backend**: Flask (Python)
-- **Database**: SQLAlchemy
-- **Authentication**: Flask-Login
-- **Frontend**: HTML, CSS, JavaScript
-- **Icons**: Font Awesome
-- **UI Framework**: Bootstrap
+Activate the virtual environment with `.venv\Scripts\Activate.ps1` in PowerShell or `source .venv/bin/activate` on macOS and Linux. Then run the following commands.
 
-## Installation
+```sh
+python -m pip install -r requirements.txt
+python app.py
+```
 
-1. Clone the repository:
-   ```bash
-   git clone https://github.com/callmeHeinHtet/task-manager.git
-   cd task-manager
-   ```
+Visit [localhost:5000](http://localhost:5000). Use fictional accounts and sample tasks. The development server runs with debugging enabled. Keep it local and leave the generated database, virtual environment and local configuration out of commits.
 
-2. Create and activate a virtual environment:
-   ```bash
-   python -m venv venv
-   
-   # On Windows
-   .\venv\Scripts\activate
-   
-   # On macOS/Linux
-   source venv/bin/activate
-   ```
+## Check the workflow
 
-3. Install dependencies:
-   ```bash
-   pip install -r requirements.txt
-   ```
-
-4. Set up environment variables:
-   Create a `.env` file in the root directory and add:
-   ```
-   SECRET_KEY=your_secret_key_here
-   ```
-
-5. Initialize the database:
-   ```bash
-   python
-   >>> from app import app, db
-   >>> with app.app_context():
-   >>>     db.create_all()
-   >>> exit()
-   ```
-
-6. Run the application:
-   ```bash
-   python app.py
-   ```
-
-7. Access the application at `http://localhost:5000`
-
-## Usage
-
-1. **Register/Login**: Create an account or login to access your tasks
-2. **Create Tasks**: Click the "New Task" button to create a task
-3. **Manage Tasks**: 
-   - Click the play icon (▶️) to move a task to "In Progress"
-   - Click the check icon (✓) to mark a task as "Done"
-   - Click the edit icon (✏️) to modify task details
-   - Click the delete icon (🗑️) to remove a task
-4. **Organize**: Use categories and due dates to keep tasks organized
-
-## Contributing
-
-1. Fork the repository
-2. Create a new branch (`git checkout -b feature/improvement`)
-3. Make your changes
-4. Commit your changes (`git commit -am 'Add new feature'`)
-5. Push to the branch (`git push origin feature/improvement`)
-6. Create a Pull Request
-
-
-## Acknowledgments
-
-- Flask documentation and community
-- Bootstrap framework
-- Font Awesome icons 
+1. Register a demo account and add a task called **Review notes** with a due date.
+2. Start the task, edit its category and mark it done.
+3. Reload the page and confirm that its new category and status persist.
+4. Sign out and register a second demo account. Its dashboard should start empty.
