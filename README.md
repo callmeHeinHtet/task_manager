@@ -10,12 +10,11 @@ A small Flask app for tracking personal tasks. Each task has a category, due dat
 
 ## Run a fresh demo
 
-Use Python 3.11 or newer. For a fresh local database, check out the source, templates and styles in a new directory. The following commands leave the repository's existing instance files out of the working tree.
+Use Python 3.11 or newer. The first run creates an empty SQLite database in `instance/`. Git ignores this local directory and SQLite files.
 
 ```sh
-git clone --sparse https://github.com/callmeHeinHtet/task_manager.git
+git clone https://github.com/callmeHeinHtet/task_manager.git
 cd task_manager
-git sparse-checkout set static templates
 python -m venv .venv
 ```
 
